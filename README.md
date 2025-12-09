@@ -24,6 +24,7 @@ The repository includes:
 - Detection evaluation scripts
 - Bidirectional entailment checking tools
 - Medical category (MeSH) analysis utilities
+- **Bedrock evaluation system** for AWS-hosted models (NEW)
 
 ## Key Findings
 
@@ -42,6 +43,10 @@ The repository includes:
 - vLLM
 - Sentence-Transformers
 
+For Bedrock evaluation:
+- boto3
+- AWS account with Bedrock access
+
 ### Quick Start
 
 Clone the repository:
@@ -49,6 +54,34 @@ Clone the repository:
 git clone https://github.com/medhallu/medhallu.git
 cd medhallu
 ```
+
+### Bedrock Evaluation (NEW)
+
+Evaluate models hosted on AWS Bedrock:
+
+```bash
+cd Bedrock
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run evaluation
+python bedrock_evaluation.py \
+    --dataset-path /path/to/medhallu.csv \
+    --models nova-pro claude-3-5-sonnet \
+    --output-path results.csv
+
+# Or use the interactive notebook
+jupyter notebook bedrock_benchmarking.ipynb
+```
+
+Supported model families:
+- Amazon Nova (Pro, Lite, Micro)
+- Anthropic Claude (3.5 Sonnet, 3.5 Haiku, 3 Opus/Sonnet/Haiku)
+- Mistral (Large, Small)
+- Meta Llama (3.2 90B/11B, 3.1 70B)
+
+See [Bedrock/README.md](Bedrock/README.md) for detailed documentation.
 
 ## Citation
 
